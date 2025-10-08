@@ -1,0 +1,41 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+
+	int vetor[4] = { 2, 4, 3, 1 };
+	char* a = "a";
+	char* A = "A";
+
+	for (int i = 0; i < 4; i++) {
+		int tamanho;
+		char* str_usada;
+
+		if (vetor[i] % 2 == 0) {
+
+			str_usada = A;
+			tamanho = strlen(A);
+		}
+		else {
+
+			str_usada = a;
+			tamanho = strlen(a);	
+		}
+
+		char* resultado = (char*)malloc((tamanho * vetor[i] + 1) * sizeof(char));
+		if (!resultado){
+			return 1;
+	}
+
+		for(int j =0 ; j < vetor[i]; j++) {
+			strcat(resultado, str_usada);
+		}
+		printf("%s\n", resultado);
+		free(resultado);
+
+	}
+
+	return 0;
+} 

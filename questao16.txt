@@ -1,0 +1,57 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+char* criarlogin(const char* entrada) {
+    const char* dois_pontos = strchr(entrada, ':');
+    if (!dois_pontos) {
+        return NULL;
+    }
+
+    int tamanho_nome = dois_pontos - entrada;
+
+    char iniciais[100] = "";
+    int ini_index = 0;
+
+    for (int i = 0; i < tamanho_nome; i++) {
+        if (i == 0 && entrada[i] != ' ') { // primeira letra da string
+            iniciais[ini_index++] = tolower(entrada[i]);
+        }
+        else if (entrada[i] != ' ' && entrada[i - 1] == ' ') { // letra após espaço
+            iniciais[ini_index++] = tolower(entrada[i]);
+        }
+    }
+    iniciais[ini_index] = '\0';
+
+    const char* data = dois_pontos + 2;
+    const char* ano = strrchr(data, '/') + 1;
+
+    char* login = (char*)malloc(strlen(iniciais) + 1 + strlen(ano) + 1);
+    if (!login) {
+        return NULL;
+    }
+
+    sprintf(login, "%s:%s", iniciais, ano);
+    return login;
+}
+
+int main() {
+    char* pessoa1 = "Leonardo da Vinci: 15/04/1452";
+    char* pessoa2 = "Albert Einstein: 14/03/1879";
+
+    char* login1 = criarlogin(pessoa1);
+    char* login2 = criarlogin(pessoa2);
+
+    if (login1) {
+        printf("%s\n", login1);
+        free(login1);
+    }
+    if (login2) {
+        printf("%s\n", login2);
+        free(login2);
+    }
+
+    return 0;
+}

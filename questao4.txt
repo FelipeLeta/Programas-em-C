@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int vetor[9] = { 1,2,2,1,4,5,6,6,5 };
+int tamanho = 9;
+
+
+
+int main(void){
+
+int *novo_vetor = (int*) malloc(tamanho * sizeof(int));
+if (!novo_vetor) return 1;
+
+int j = 0;
+for (int i = 0; i < tamanho; i++) {
+
+	if (i == 0 || vetor[i] != vetor[i - 1]) {
+		novo_vetor[j++] = vetor[i];
+
+
+	}
+}
+printf("Novo vetor: ");
+for (int i = 0; i < j; i++) {
+
+	printf("%d ", novo_vetor[i]);
+
+}
+
+return 0;
+
+}

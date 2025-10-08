@@ -1,0 +1,56 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+
+int auxiliar(const char *nome) {
+
+	int tamanho = strlen(nome);
+	int inicio = 0;
+
+	for (int i = 0; i < tamanho; i++) {
+
+		if (nome[i] == ' ' && nome[i] != '\0') {
+			inicio = i; 
+			break;
+		}
+
+	}
+
+	char* primeiro_nome = (char*)malloc((inicio + 1) * sizeof(char));
+	if (!primeiro_nome) {
+		return 1;
+
+	}
+
+	strncpy(primeiro_nome, nome, inicio);
+	primeiro_nome[inicio] = '\0';
+	printf("O primeiro nome e: %s\n", primeiro_nome);
+	free(primeiro_nome);
+	return 0;
+}
+
+int main(void) {
+	
+	char* vetor[] = { "Alberto Einsten", "Leonardo da Vinci", "Alan Turing" };
+	int tamanho_vetor = sizeof(vetor) / sizeof(vetor[0]);
+
+	for (int i = 0; i < tamanho_vetor; i++) {
+
+		char* primeironome = auxiliar(vetor[i]);
+		if (!primeironome) {
+	}
+		printf("O primeiro nome e: %s\n", primeironome);
+		free(primeironome);
+	}
+
+	return 0;
+}
+
+void liberar_memoria(char** nomes, int tamanho) {
+	for (int i = 0; i < tamanho; i++) {
+		free(nomes[i]);
+	}
+	free(nomes);
+}

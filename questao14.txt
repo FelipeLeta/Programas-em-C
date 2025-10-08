@@ -1,0 +1,25 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+
+	char string[] = "vasco";
+	char* vetor1[] = { "fluminense","flamengo","vasco" };
+	int indice = 0;
+
+	for (int i = 0; i < 3; i++) {
+
+		if (strcmp(string, vetor1[i]) == 0) {
+			indice = i;
+			break;
+		}
+		
+
+	}
+	printf("%d\n", indice);
+	return 0;
+
+
+}

@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+
+float vetor[5] = { 6.6, 5.6, 4.5, 7.0, 8.0 };
+int peso[5] = { 2,3,4,5,6 };
+float soma = 0;
+int quantidadedevetores = 0;
+int quantidadepeso = 0;
+int mediaponderada = 0;
+
+int main(void) {
+
+
+	for (int i = 0; i < 5; i++) {
+
+		soma += vetor[i];
+		quantidadedevetores++;
+
+	}
+	float calculo = soma / quantidadedevetores;
+	printf("Valor da media aritimetica %.2f\n ", calculo);
+
+
+	for (int i = 0; i < 5; i++) {
+			
+		mediaponderada += vetor[i] * peso[i];
+		quantidadepeso += peso[i];
+
+	}
+	float calculo3 = mediaponderada / quantidadepeso;
+	printf("O valor da media ponderada %.2f\n ", calculo3);
+
+	return 0;
+
+}

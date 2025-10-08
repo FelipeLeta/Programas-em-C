@@ -1,0 +1,26 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+
+	char string[] = "pontificia";
+	int tamanho = strlen(string);
+
+	char* newstring = (char*)malloc((tamanho + 1) * sizeof(char));
+	if (!newstring) {
+		return 1;
+	}
+
+	for (int i = 0; i < tamanho; i++) {
+		newstring[i] = string[tamanho - 1 - i];
+	
+	}
+
+	newstring[tamanho] = '\0';
+	printf("String invertida %s\n", newstring);
+	free(newstring);
+
+	return 0;
+}
